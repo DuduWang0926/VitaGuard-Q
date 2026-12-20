@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VitaGuard_Q</title>
+<link rel="stylesheet" href="/assets/style.css?v=7">
+<script defer src="/assets/i18n.js?v=8"></script>
+<script defer src="/assets/dashboard.js?v=8"></script>
+<script defer src="/assets/portal.js?v=8"></script>
+<body>
+<header><strong><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#06796d"/><path d="M5 21h8l4-10 6 18 4-8h8" stroke="white" stroke-width="3" fill="none" stroke-linejoin="round"/></svg><span>VitaGuard_Q</span></strong><div id="identity"></div><div id="language" role="group" aria-label="Language / 语言">
+<button type="button" lang="en" data-lang="en" aria-pressed="true">English</button>
+<button type="button" lang="zh-CN" data-lang="zh" aria-pressed="false">中文</button>
+</div></header>
+<main id="login" hidden>
+<section class="intro">
+<b>VitaGuard_Q</b>
+<h1>Hospital at Home</h1>
+<svg viewBox="0 0 540 210" aria-hidden="true">
+<g fill="none" stroke="#69b9a8" opacity=".55"><circle cx="290" cy="110" r="100"/><circle cx="290" cy="110" r="76"/><circle cx="290" cy="110" r="52"/></g>
+<path d="M0 120H110 Q124 92 138 120H200L218 98L232 137L255 119H268L287 36L309 177L329 106L344 120H380Q406 74 430 120H530" stroke="#00796c" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<circle cx="530" cy="120" r="7" fill="#00796c"/></svg>
+</section>
+<section class="card signin">
+<h2>VitaGuard_Q</h2>
+<p data-text="请使用管理员分配的账号">Use the account provided by your administrator.</p>
+<form id="signin">
+<label><span data-text="登录账号">Username</span><input name="username" autocomplete="username" data-placeholder="请输入账号" placeholder="Enter your username" required maxlength="48"></label>
+<label><span data-text="密码">Password</span><input name="password" type="password" autocomplete="current-password" data-placeholder="请输入密码" placeholder="Enter your password" required maxlength="128"></label>
+<button data-text="登录">Sign in</button>
+</form>
+</section>
+</main>
+<main id="home" hidden><nav></nav><h2 id="heading"></h2><div id="panel"></div></main>
+<dialog id="secret">
+<h2></h2><p></p>
+<code></code><form method="dialog"><button data-text="已记录，关闭">Close</button></form>
+</dialog>
+<div id="notice" role="alert" hidden></div>
+</body></html>

@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS ingest_limits (
+    bucket BINARY(32) PRIMARY KEY,
+    attempts INT UNSIGNED NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX (created_at)
+) ENGINE=InnoDB;

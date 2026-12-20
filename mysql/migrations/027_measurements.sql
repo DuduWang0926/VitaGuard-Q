@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS measurements (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    device_id BIGINT UNSIGNED NOT NULL,
+    event_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    payload_hash BINARY(32) NOT NULL,
+    measured_at DATETIME(6) NOT NULL,
+    received_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    patient_id BIGINT UNSIGNED NOT NULL,
+    spo2_pct DECIMAL(5,2),
+    heart_rate_bpm SMALLINT UNSIGNED,
+    systolic_mmhg SMALLINT UNSIGNED,
+    diastolic_mmhg SMALLINT UNSIGNED,
+    body_temp_c DECIMAL(5,2),
+    CHECK ((systolic_mmhg IS NULL) = (diastolic_mmhg IS NULL)),
+    CHECK (COALESCE(spo2_pct,heart_rate_bpm,systolic_mmhg,body_temp_c) IS NOT NULL),
+    FOREIGN KEY (patient_id) REFERENCES patients(id),
+    INDEX (patient_id, measured_at, id),
+    UNIQUE (device_id,event_id),
+    FOREIGN KEY (device_id) REFERENCES devices(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

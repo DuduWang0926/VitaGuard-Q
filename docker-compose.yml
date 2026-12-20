@@ -1,0 +1,53 @@
+x-db-env: &db-env
+  MYSQL_DATABASE: ${MYSQL_DATABASE:?required}
+  MYSQL_USER: ${MYSQL_USER:?required}
+  MYSQL_PASSWORD: ${MYSQL_PASSWORD:?required}
+
+services:
+  nginx:
+    image: nginx:1.30.6
+    container_name: web-nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src/public:/var/www/html/public:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+    restart: unless-stopped
+
+  php:
+    build: ./php
+    container_name: web-php
+    environment:
+      <<: *db-env
+      DB_HOST: mysql
+    volumes:
+      - ./src:/var/www/html:ro
+      - ./mysql/migrations:/var/www/migrations:ro
+      - ./php/app.ini:/usr/local/etc/php/conf.d/app.ini:ro
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.0.45
+    container_name: web-mysql
+    environment:
+      <<: *db-env
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?required}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h127.0.0.1 -u"$$MYSQL_USER" "$$MYSQL_DATABASE" -e "SELECT 1" >/dev/null']
+      interval: 10s
+      start_interval: 2s
+      start_period: 30s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
